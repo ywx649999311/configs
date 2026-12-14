@@ -2,7 +2,7 @@
 
 Configuration files for a local macOS working environment.
 
-- `gitconfig_local_zsh`: Git configuration (needs `git-lfs` installed).
+- `gitconfig_local_zsh`: Git configuration.
 - `user-settings/`: JupyterLab settings, same as seen under `Settings -> Advanced Settings Editor`.
 - `jupyter_notebook_config.py`: Jupyter server settings.
 - `notebook_templates/`: Notebook templates (not installed by the setup scripts).

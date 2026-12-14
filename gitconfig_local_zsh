@@ -1,7 +1,3 @@
-[filter "lfs"]
-	clean = git-lfs clean %f
-	smudge = git-lfs smudge %f
-	required = true
 [user]
 	name = Weixiang Yu
 	email = 11515291+ywx649999311@users.noreply.github.com
