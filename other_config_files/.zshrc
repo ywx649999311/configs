@@ -113,20 +113,26 @@ unsetopt correct_all
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/weixiang/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('/Users/weixiang/mambaforge/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/Users/weixiang/miniforge3/etc/profile.d/conda.sh" ]; then
-        . "/Users/weixiang/miniforge3/etc/profile.d/conda.sh"
+    if [ -f "/Users/weixiang/mambaforge/etc/profile.d/conda.sh" ]; then
+        . "/Users/weixiang/mambaforge/etc/profile.d/conda.sh"
     else
-        export PATH="/Users/weixiang/miniforge3/bin:$PATH"
+        export PATH="/Users/weixiang/mambaforge/bin:$PATH"
     fi
 fi
 unset __conda_setup
 
-if [ -f "/Users/weixiang/miniforge3/etc/profile.d/mamba.sh" ]; then
-    . "/Users/weixiang/miniforge3/etc/profile.d/mamba.sh"
+if [ -f "/Users/weixiang/mambaforge/etc/profile.d/mamba.sh" ]; then
+    . "/Users/weixiang/mambaforge/etc/profile.d/mamba.sh"
 fi
 # <<< conda initialize <<<
 
+# go
+export PATH=$PATH:/usr/local/go/bin
+export PATH="/Users/weixiang/.local/bin:$PATH"
+
+# machine-specific settings and secrets, never tracked
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

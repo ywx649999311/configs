@@ -21,5 +21,14 @@ fi
 mkdir -p "${HOME}/.jupyter/lab/user-settings" 
 cp -rf "${CWD}/user-settings" "${HOME}/.jupyter/lab/"
 
-# copy zshrc
-cp -f "${CWD}/other_config_files/.zshrc" "${HOME}"
+# oh-my-zsh and the custom plugins .zshrc loads (skipped when already present)
+ZSH_DIR="${HOME}/.oh-my-zsh"
+[ -d "$ZSH_DIR" ] || git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$ZSH_DIR"
+for repo in zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting MichaelAquilina/zsh-you-should-use; do
+    dest="${ZSH_DIR}/custom/plugins/${repo:t}"
+    [ -d "$dest" ] || git clone --depth 1 "https://github.com/${repo}.git" "$dest"
+done
+
+# link zshrc; a regular file already there is kept as .zshrc.bak
+[ -f "${HOME}/.zshrc" ] && [ ! -L "${HOME}/.zshrc" ] && mv "${HOME}/.zshrc" "${HOME}/.zshrc.bak"
+ln -sf "${CWD}/other_config_files/.zshrc" "${HOME}/.zshrc"

@@ -1,25 +1,22 @@
 ### Weixiang Yu's config files
 
-A collection of configuration files to customize SciServer working environment.
+Configuration files for a local macOS working environment.
 
-- `git-completion.bash` & `git-prompt.sh`: Command line git autocompletion.
-- `gitconfig_remote`: Git configuration file (change the settings under [user] to yours).
-- `gitconfig_local`: Git configuration file for local machines (not needed for SciServer).
+- `gitconfig_local_zsh`: Git configuration (needs `git-lfs` installed).
 - `user-settings/`: JupyterLab settings, same as seen under `Settings -> Advanced Settings Editor`.
-- `jupyter_notebook_config.py`: Jupyter notebook server settings, may not much needed within SciServer.
-- `setup_*.sh`: Shell script configuring the computing environment using the above config files (mostly by soft links and copy). 
-- `snippets`: Folder containing commonly used python snippets. 
-- `viz`: Configuration files related to visualizations
+- `jupyter_notebook_config.py`: Jupyter server settings.
+- `notebook_templates/`: Notebook templates (not installed by the setup scripts).
+- `pycodestyle`: pycodestyle settings.
+- `viz/`: Matplotlib rc file (not installed by the setup scripts).
+- `other_config_files/`: `.zshrc` and iTerm2 settings.
+- `setup_local_zsh.sh`: Set up the environment using the above files, and install oh-my-zsh and its custom plugins if missing (soft links and copies).
 
-What you need to do:
+Run from within this directory:
 
-- Modify user.name and use.email setting in `gitconfig_remote` the file
-- run the following command with in this directory.
->```
-> $ bash/zsh setup_*.sh
->```
-> or
->```
-> $ chmod +x setup_*.sh
-> $ ./setup_*.sh
->```
+```
+zsh setup_local_zsh.sh
+```
+
+Note: the setup script replaces `~/.jupyter/lab/user-settings` with the copy here, and
+links `~/.zshrc` to the one here (a regular file already there is kept as `~/.zshrc.bak`).
+Put secrets and machine-specific settings in `~/.zshrc.local`, which is sourced if present.

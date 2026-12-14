@@ -79,7 +79,7 @@ c.NotebookApp.allow_password_change = False
 #
 #  Local IP addresses (such as 127.0.0.1 and ::1) are allowed as local, along
 #  with hostnames configured in local_hostnames.
-c.NotebookApp.allow_remote_access = True
+# c.NotebookApp.allow_remote_access = True  # remote-only, disabled for local use
 
 ## Whether to allow the user to run the notebook as root.
 # c.NotebookApp.allow_root = False
@@ -153,7 +153,7 @@ c.NotebookApp.allow_remote_access = True
 #  completely without authentication. These services can disable all
 #  authentication and security checks, with the full knowledge of what that
 #  implies.
-c.NotebookApp.disable_check_xsrf = True
+# c.NotebookApp.disable_check_xsrf = True  # remote-only, disabled for local use
 
 ## Whether to enable MathJax for typesetting math/TeX
 #
@@ -201,7 +201,7 @@ c.NotebookApp.disable_check_xsrf = True
 # c.NotebookApp.iopub_msg_rate_limit = 1000
 
 ## The IP address the notebook server will listen on.
-c.NotebookApp.ip = "0.0.0.0"
+# c.NotebookApp.ip = "0.0.0.0"  # remote-only, disabled for local use
 
 ## Supply extra arguments that will be passed to Jinja environment.
 # c.NotebookApp.jinja_environment_options = {}
@@ -281,7 +281,7 @@ c.NotebookApp.open_browser = False
 #
 #  In such a case, server the notebook server on localhost is not secure since
 #  any user can connect to the notebook server via ssh.
-c.NotebookApp.password_required = True
+# c.NotebookApp.password_required = True  # remote-only, disabled for local use
 
 ## The port the notebook server will listen on.
 # c.NotebookApp.port = 8888
@@ -337,7 +337,7 @@ c.NotebookApp.quit_button = True
 #
 #  Setting to an empty string disables authentication altogether, which is NOT
 #  RECOMMENDED.
-c.NotebookApp.token = ""
+# c.NotebookApp.token = ""  # remote-only, disabled for local use
 
 ## Supply overrides for the tornado.web.Application that the Jupyter notebook
 #  uses.
